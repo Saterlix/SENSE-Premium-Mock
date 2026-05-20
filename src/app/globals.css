@@ -44,8 +44,8 @@ html, body {
   color: var(--text-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  min-height: 100dvh;
+  overflow: hidden; /* Strict mobile-first: no body scroll */
+  height: 100vh;
   /* Ambient glow effect */
   background-image: 
     radial-gradient(circle at 15% 50%, rgba(225, 29, 72, 0.05) 0%, transparent 50%),
@@ -56,33 +56,19 @@ html, body {
 /* ── Layout ─────────────────────────────────── */
 .app-container {
   display: flex;
-  min-height: 100dvh;
+  height: 100vh;
+  width: 100%;
 }
 
 .main-content {
   flex: 1;
   padding-bottom: 80px; /* For mobile bottom nav */
-  padding-top: 20px;
-  max-width: 800px;
-  margin: 0 auto;
   width: 100%;
+  height: 100%;
+  overflow-y: auto; /* Allow scrolling only inside main content */
 }
 
-/* ── Desktop Navigation Sidebar ─────────────── */
-.desktop-sidebar {
-  display: none;
-  width: 260px;
-  background: rgba(10, 5, 8, 0.7);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-right: 1px solid var(--border-glass);
-  padding: 30px 20px;
-  flex-direction: column;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  box-shadow: 10px 0 30px rgba(0,0,0,0.5);
-}
+
 
 /* ── Bottom Navigation (Mobile) ─────────────── */
 .bottom-nav {
@@ -204,24 +190,7 @@ html, body {
   animation: goldPulse 2.5s ease-in-out infinite;
 }
 
-/* ── Responsive breakpoints ─────────────────── */
-@media (min-width: 768px) {
-  .bottom-nav { display: none; }
-  .desktop-sidebar { display: flex; }
-  .main-content { padding-bottom: 20px; }
-  .feed-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-  }
-}
-@media (max-width: 767px) {
-  .feed-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-}
+
 
 /* ── Scroll ─────────────────────────────────── */
 ::-webkit-scrollbar { width: 6px; }

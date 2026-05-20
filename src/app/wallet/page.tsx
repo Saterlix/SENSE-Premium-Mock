@@ -1,8 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTelegram } from "@/components/TelegramProvider";
 
 export default function WalletPage() {
+  const { haptic } = useTelegram();
   const balance = 0;
   const earned = 0;
   const spent = 0;
@@ -36,10 +38,10 @@ export default function WalletPage() {
 
       {/* Actions */}
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <button className="btn-primary" style={{ width: "100%", padding: 18, fontSize: 16 }}>
+        <button className="btn-primary" style={{ width: "100%", padding: 18, fontSize: 16 }} onClick={() => haptic?.impactOccurred('medium')}>
           💝 Купить Lifecoins
         </button>
-        <button className="btn-secondary" style={{ width: "100%", padding: 16, fontSize: 15 }}>
+        <button className="btn-secondary" style={{ width: "100%", padding: 16, fontSize: 15 }} onClick={() => haptic?.impactOccurred('medium')}>
           💸 Вывести средства
         </button>
       </div>

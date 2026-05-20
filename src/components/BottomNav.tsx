@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import { useTelegram } from "@/components/TelegramProvider";
 
 const tabs = [
   { href: "/", icon: "💝", label: "Лента" },
@@ -14,6 +15,7 @@ const tabs = [
 
 export function BottomNav() {
   const pathname = usePathname();
+  const { haptic } = useTelegram();
 
   return (
     <nav className="bottom-nav">
@@ -23,6 +25,7 @@ export function BottomNav() {
           return (
             <Link key={tab.href} href={tab.href} style={{ textDecoration: "none" }}>
               <motion.div
+                onClick={() => haptic?.impactOccurred('light')}
                 whileTap={{ scale: 0.85 }}
                 style={{
                   display: "flex", flexDirection: "column", alignItems: "center", gap: 4,

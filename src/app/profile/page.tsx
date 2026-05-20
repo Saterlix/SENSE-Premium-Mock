@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { useTelegram } from "@/components/TelegramProvider";
 
 export default function ProfilePage() {
-  const { user } = useTelegram();
+  const { user, haptic } = useTelegram();
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} style={{ padding: "16px", width: "100%" }}>
@@ -63,7 +63,7 @@ export default function ProfilePage() {
           { icon: "👑", label: "PRO подписка", desc: "300 💝/мес" },
           { icon: "👻", label: "Режим невидимки", desc: "Только для PRO" },
         ].map((item, i) => (
-          <motion.div whileHover={{ backgroundColor: "rgba(255,255,255,0.03)" }} whileTap={{ scale: 0.98 }} key={i} style={{
+          <motion.div onClick={() => haptic?.impactOccurred('light')} whileHover={{ backgroundColor: "rgba(255,255,255,0.03)" }} whileTap={{ scale: 0.98 }} key={i} style={{
             padding: "16px 20px", display: "flex", alignItems: "center", gap: 16,
             borderBottom: i < 5 ? "1px solid var(--border-glass)" : "none",
             cursor: "pointer"

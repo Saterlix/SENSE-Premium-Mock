@@ -14,6 +14,7 @@ interface TelegramUser {
 interface TelegramContextType {
   user: TelegramUser | null;
   webApp: any;
+  haptic: any;
   isReady: boolean;
   initData: string;
 }
@@ -21,6 +22,7 @@ interface TelegramContextType {
 const TelegramContext = createContext<TelegramContextType>({
   user: null,
   webApp: null,
+  haptic: null,
   isReady: false,
   initData: "",
 });
@@ -31,6 +33,7 @@ export function TelegramProvider({ children }: { children: ReactNode }) {
   const [ctx, setCtx] = useState<TelegramContextType>({
     user: null,
     webApp: null,
+    haptic: null,
     isReady: false,
     initData: "",
   });
@@ -46,6 +49,7 @@ export function TelegramProvider({ children }: { children: ReactNode }) {
       setCtx({
         user: tg.initDataUnsafe?.user || null,
         webApp: tg,
+        haptic: tg.HapticFeedback,
         isReady: true,
         initData: tg.initData || "",
       });
@@ -54,6 +58,7 @@ export function TelegramProvider({ children }: { children: ReactNode }) {
       setCtx({
         user: { id: 7165323599, first_name: "Dev", username: "dev_user" },
         webApp: null,
+        haptic: { impactOccurred: (style: string) => console.log(`[Haptic] ${style}`) },
         isReady: true,
         initData: "",
       });

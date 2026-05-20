@@ -12,7 +12,7 @@ const MOCK_PROFILES = [
   { id: "5", name: "Анна", bio: "Мечтательница 🌙", avatar: "https://i.pravatar.cc/600?img=20", photos: 6, privatePhotos: 2, directPrice: 25, boost: 0, tier: "FREE", verified: false },
 ];
 
-function SwipeCard({ profile, onSwipe, isTop, forceSwipeAction }: any) {
+function SwipeCard({ profile, onSwipe, isTop, forceSwipeAction, haptic }: any) {
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-250, 250], [-25, 25]);
   const opacity = useTransform(x, [-250, -150, 0, 150, 250], [0, 1, 1, 1, 0]);
@@ -34,8 +34,10 @@ function SwipeCard({ profile, onSwipe, isTop, forceSwipeAction }: any) {
 
   function handleDragEnd(event: any, info: any) {
     if (info.offset.x > 120) {
+      haptic?.impactOccurred('medium');
       onSwipe("right", profile.id);
     } else if (info.offset.x < -120) {
+      haptic?.impactOccurred('medium');
       onSwipe("left", profile.id);
     }
   }
@@ -107,6 +109,7 @@ function SwipeCard({ profile, onSwipe, isTop, forceSwipeAction }: any) {
 }
 
 export default function FeedPage() {
+  const { haptic } = useTelegram();
   const [profiles, setProfiles] = useState(MOCK_PROFILES);
   const [forceSwipe, setForceSwipe] = useState<"left"|"right"|null>(null);
   const [matchData, setMatchData] = useState<any>(null);
@@ -124,6 +127,7 @@ export default function FeedPage() {
 
   function triggerProgrammaticSwipe(dir: "left"|"right") {
     if (profiles.length === 0) return;
+    haptic?.impactOccurred('medium');
     setForceSwipe(dir);
   }
 
@@ -151,6 +155,7 @@ export default function FeedPage() {
                 onSwipe={handleSwipe}
                 isTop={i === profiles.length - 1}
                 forceSwipeAction={i === profiles.length - 1 ? forceSwipe : null}
+                haptic={haptic}
               />
             ))}
           </AnimatePresence>
@@ -200,10 +205,10 @@ export default function FeedPage() {
                  <img src={matchData.avatar} alt={matchData.name} style={{ width: 80, height: 80, borderRadius: "50%", border: "3px solid var(--accent-primary)", zIndex: 1, marginRight: 20 }} />
               </div>
 
-              <button className="btn-primary" style={{ width: "100%", marginBottom: 12 }} onClick={() => setMatchData(null)}>
+              <button className="btn-primary" style={{ width: "100%", marginBottom: 12 }} onClick={() => { haptic?.impactOccurred('light'); setMatchData(null); }}>
                 Написать ({matchData.directPrice} 💝)
               </button>
-              <button className="btn-secondary" style={{ width: "100%" }} onClick={() => setMatchData(null)}>
+              <button className="btn-secondary" style={{ width: "100%" }} onClick={() => { haptic?.impactOccurred('light'); setMatchData(null); }}>
                 Продолжить
               </button>
             </motion.div>
