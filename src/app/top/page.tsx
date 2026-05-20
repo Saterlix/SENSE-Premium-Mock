@@ -1,5 +1,7 @@
 "use client";
 
+import { motion } from "framer-motion";
+
 const MOCK_TOP = [
   { rank: 1, name: "Дмитрий", spent: 15200, badge: "🥇", tier: "VIP" },
   { rank: 2, name: "Александр", spent: 8900, badge: "🥈", tier: "VIP" },
@@ -12,87 +14,75 @@ const MOCK_TOP = [
 
 export default function TopPage() {
   return (
-    <div style={{ padding: "16px", width: "100%" }}>
+    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} style={{ padding: "16px", width: "100%" }}>
       <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 4, fontFamily: "var(--font-playfair)" }}>
         🏆 Топ-Киты
       </h1>
       <p style={{ color: "var(--text-secondary)", fontSize: 13, marginBottom: 20 }}>
-        Рейтинг за неделю по потраченным Stars
+        Рейтинг за неделю по потраченным Lifecoins
       </p>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {MOCK_TOP.map((user, idx) => (
-          <div
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: idx * 0.05 }}
             key={user.rank}
-            className={`glass-card fade-in-up ${user.rank <= 3 ? "gold-border" : ""}`}
-            style={{
-              padding: "14px 16px",
-              display: "flex",
-              alignItems: "center",
-              gap: 14,
-              animationDelay: `${idx * 0.06}s`,
-            }}
+            className={`glass-card ${user.rank <= 3 ? "vip-border" : ""}`}
+            style={{ padding: "16px", display: "flex", alignItems: "center", gap: 16 }}
           >
             {/* Rank */}
             <div style={{
-              width: 40,
-              height: 40,
-              borderRadius: "50%",
-              background: user.rank <= 3
-                ? "linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light))"
-                : "var(--bg-secondary)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: user.rank <= 3 ? 20 : 16,
-              fontWeight: 700,
-              color: user.rank <= 3 ? "#000" : "var(--text-secondary)",
-              flexShrink: 0,
+              width: 44, height: 44, borderRadius: "50%",
+              background: user.rank <= 3 ? "linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light))" : "var(--bg-secondary)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontSize: user.rank <= 3 ? 22 : 16, fontWeight: 800,
+              color: user.rank <= 3 ? "#000" : "var(--text-secondary)", flexShrink: 0,
             }}>
               {user.badge}
             </div>
 
             {/* Info */}
             <div style={{ flex: 1 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <span style={{ fontWeight: 600, fontSize: 15 }}>{user.name}</span>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span style={{ fontWeight: 700, fontSize: 16 }}>{user.name}</span>
                 {user.tier === "VIP" && (
-                  <span style={{ fontSize: 10, background: "linear-gradient(135deg, #D4AF37, #F0D060)", color: "#000", padding: "2px 6px", borderRadius: 10, fontWeight: 700 }}>
+                  <span style={{ fontSize: 10, background: "linear-gradient(135deg, #FDBA74, #FFEDD5)", color: "#000", padding: "3px 8px", borderRadius: 10, fontWeight: 800 }}>
                     💎 VIP
                   </span>
                 )}
                 {user.tier === "PRO" && (
-                  <span style={{ fontSize: 10, background: "var(--accent-purple)", color: "#fff", padding: "2px 6px", borderRadius: 10, fontWeight: 600 }}>
+                  <span style={{ fontSize: 10, background: "var(--accent-purple)", color: "#fff", padding: "3px 8px", borderRadius: 10, fontWeight: 700 }}>
                     ⚡ PRO
                   </span>
                 )}
               </div>
-              <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Потрачено за неделю</p>
+              <p style={{ color: "var(--text-muted)", fontSize: 12, marginTop: 2 }}>Потрачено за неделю</p>
             </div>
 
-            {/* Stars */}
+            {/* Lifecoins */}
             <div style={{ textAlign: "right" }}>
-              <span className={user.rank <= 3 ? "gold-gradient" : ""} style={{
-                fontSize: 16,
-                fontWeight: 700,
+              <span className={user.rank <= 3 ? "love-gradient" : ""} style={{
+                fontSize: 18, fontWeight: 800,
                 ...(user.rank > 3 ? { color: "var(--text-primary)" } : {}),
               }}>
-                {user.spent.toLocaleString()} ⭐
+                {user.spent.toLocaleString()} 💝
               </span>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
 
       {/* Your position */}
-      <div className="glass-card" style={{ padding: 16, marginTop: 20, textAlign: "center" }}>
-        <p style={{ color: "var(--text-secondary)", fontSize: 13 }}>
+      <motion.div whileHover={{ scale: 1.02 }} className="glass-card" style={{ padding: 18, marginTop: 24, textAlign: "center", border: "1px dashed var(--border-glass)" }}>
+        <p style={{ color: "var(--text-secondary)", fontSize: 14 }}>
           Ваша позиция: <strong style={{ color: "var(--text-primary)" }}>—</strong>
         </p>
-        <p style={{ color: "var(--text-muted)", fontSize: 12, marginTop: 4 }}>
-          Потратьте Stars чтобы попасть в рейтинг
+        <p style={{ color: "var(--text-muted)", fontSize: 12, marginTop: 6 }}>
+          Потратьте Lifecoins (💝), чтобы попасть в рейтинг
         </p>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
